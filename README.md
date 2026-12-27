@@ -40,6 +40,7 @@ The following names are declared in [pyproject.toml](pyproject.toml) and have co
 | `check_k8s_node_status` | [check_k8s_node_status](src/nagios_plugins/plugins/check_k8s_node_status.py) |
 | `check_postgres_replication_lag` | [check_postgres_replication_lag](src/nagios_plugins/plugins/check_postgres_replication_lag.py) |
 | `check_queue_depth` | [check_queue_depth](src/nagios_plugins/plugins/check_queue_depth.py) |
+| `check_rabbitmq_queue` | [check_rabbitmq_queue](src/nagios_plugins/plugins/check_rabbitmq_queue.py) |
 | `check_oauth2_token` | [check_oauth2_token](src/nagios_plugins/plugins/check_oauth2_token.py) |
 | `check_redis_saturation` | [check_redis_saturation](src/nagios_plugins/plugins/check_redis_saturation.py) |
 | `check_log_errors` | [check_log_errors](src/nagios_plugins/plugins/check_log_errors.py) |
@@ -52,6 +53,13 @@ The following names are declared in [pyproject.toml](pyproject.toml) and have co
 | `check_jobs` | [check_jobs](src/nagios_plugins/plugins/check_jobs.py) |
 
 Read the individual check's `--help` and implementation before configuring thresholds. JSON, timeout, performance-data, and authentication behavior should not be assumed identical across every plugin.
+
+### RabbitMQ queue depth
+
+Run `check_rabbitmq_queue --server https://broker.example:15671 --queue jobs --username monitor --min-consumers 1 -w 100 -c 500` with the password in `CHECK_RABBITMQ_QUEUE_PASSWORD`.
+Use the plain virtual host name with `--vhost` (default `/`). The check reports ready messages, unacknowledged messages and consumers.
+Thresholds apply to ready messages unless `--total` includes unacknowledged messages. A consumer count below `--min-consumers` is CRITICAL.
+A missing queue (HTTP 404), authentication failure or missing counters return UNKNOWN.
 
 ## Install from source
 

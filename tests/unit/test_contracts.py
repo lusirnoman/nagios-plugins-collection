@@ -300,6 +300,10 @@ SPECS: dict[str, Spec] = {
         ["--url", "https://hadoop.example/status", *CREDENTIALS], _http(_json(HEALTH))
     ),
     "check_jobs": Spec(["--url", "https://jobs.example/api", *CREDENTIALS], _http(_json(HEALTH))),
+    "check_rabbitmq_queue": Spec(
+        ["--server", "https://broker.example", "--queue", "jobs", *CREDENTIALS],
+        _http(_json({"messages_ready": 2, "messages_unacknowledged": 1, "consumers": 1})),
+    ),
     "check_prometheus_query": Spec(
         ["--server", "https://prom.example", "--query", "up", "-c", "@0", *CREDENTIALS],
         _http(
